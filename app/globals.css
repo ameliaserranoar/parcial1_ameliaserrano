@@ -30,7 +30,15 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 16px 32px;
-  background: #1e293b;
+  background: #FDB608;
+  color: white;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: #BBCCBB;
   color: white;
 }
 
@@ -46,4 +54,5 @@ body {
   text-decoration: none;
   color: white;
   font-weight: bold;
+  align-items: center;
 }

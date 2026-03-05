@@ -1,3 +1,6 @@
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+
 export default async function Layout({
   children,
   params,
@@ -9,7 +12,9 @@ export default async function Layout({
 
   return (
     <html lang={lang}>
-      <body>{children}</body>
+      <Header></Header>
+      <main>{children}</main>
+      <Footer></Footer>
     </html>
   );
 }
