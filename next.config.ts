@@ -10,6 +10,13 @@ const config: NextConfig = {
         pathname: '/png/full/**',
         search: '',
       },
+      {
+        protocol: 'https',
+        hostname: 'ik.imagekit.io',
+        port: '',
+        pathname: '/hpapi/**',
+        search: '',
+      },
     ],
   },
 }

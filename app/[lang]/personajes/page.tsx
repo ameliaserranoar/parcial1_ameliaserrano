@@ -1,31 +1,56 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getCharacters } from "@/lib/data";
+import { getDictionary, hasLocale, Locale } from "../dictionaries";
 import CardPersonaje from "./CardPersonaje";
 
-export default async function Page() {
-const data = await fetch('https://hp-api.onrender.com/api/characters').then(r=>r.json())
-const personajes = await data.json()
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
 
-return (
+  if (!hasLocale(lang)) {
+    return {};
+  }
 
-<main style={{ padding: "20px" }}>
+  const dict = await getDictionary(lang as Locale);
 
-    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {personajes.map((personaje: any) => (
+  return {
+    title: dict.characters.title,
+    description: dict.characters.subtitle,
+  };
+}
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const dict = await getDictionary(lang);
+  const characters = await getCharacters();
+
+  return (
+    <section className="mx-auto max-w-6xl space-y-6">
+      <div className="rounded-2xl bg-white/70 p-6 shadow-sm">
+        <h1 className="text-2xl font-bold text-slate-900">{dict.characters.title}</h1>
+        <p className="mt-2 text-sm text-slate-600">{dict.characters.subtitle}</p>
+      </div>
+
+      <div className="grid justify-items-center gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
+        {characters.map((personaje) => (
           <CardPersonaje
             key={personaje.id}
-            item={{
-            id: personaje.id, 
-            name: personaje.name,        
-            gender: personaje.gender,
-            wand: personaje.wand,
-            wood: personaje.wand,
-            image: personaje.image,
-            length: personaje.wand, 
-            }}
+            personaje={personaje}
+            lang={lang}
+            imageFallbackLabel={dict.common.imageNotAvailable}
           />
         ))}
-      </section>
-
-</main>
-
-)
+      </div>
+    </section>
+  );
 }

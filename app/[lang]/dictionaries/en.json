@@ -1,6 +1,32 @@
 {
-  "welcome": "Welcome",
-  "home": "Home",
-  "language": "Language",
-  "profile": "Profile"
+  "home": {
+    "title": "Harry Potter Characters",
+    "subtitle": "Explore the magical Harry Potter universe: a complete list of characters with their house, species, and key details."
+  },
+  "characters": {
+    "title": "Characters",
+    "subtitle": "Browse the complete list of Harry Potter characters."
+  },
+  "detail": {
+    "metaTitle": "Character Detail",
+    "metaDescription": "View image, house, gender, and wand details for this character.",
+    "house": "House",
+    "gender": "Gender",
+    "wand": "Wand",
+    "wood": "Wood",
+    "length": "Length",
+    "untitled": "Unnamed character"
+  },
+  "common": {
+    "notAvailable": "Not available",
+    "imageNotAvailable": "Image not available"
+  },
+  "footer": {
+    "rights": "Harry Potter App. All rights reserved.",
+    "developedFor": "Developed for: ISIS3710"
+  },
+  "metadata": {
+    "homeTitle": "Harry Potter Characters",
+    "homeDescription": "Explore the first 12 Harry Potter characters with their house and image."
+  }
 }

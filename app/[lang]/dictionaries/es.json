@@ -1,6 +1,32 @@
 {
-  "welcome": "Bienvenido",
-  "home": "Inicio",
-  "language": "Idioma",
-  "profile": "Perfil"
+  "home": {
+    "title": "Personajes de Harry Potter",
+    "subtitle": "Explora el universo mágico de Harry Potter: un listado completo de personajes con su casa, especie y datos principales."
+  },
+  "characters": {
+    "title": "Personajes",
+    "subtitle": "Explora el listado completo de personajes de Harry Potter."
+  },
+  "detail": {
+    "metaTitle": "Detalle del personaje",
+    "metaDescription": "Consulta la imagen, casa, género y datos de la varita del personaje.",
+    "house": "Casa",
+    "gender": "Género",
+    "wand": "Varita",
+    "wood": "Madera",
+    "length": "Longitud",
+    "untitled": "Personaje sin nombre"
+  },
+  "common": {
+    "notAvailable": "No disponible",
+    "imageNotAvailable": "Imagen no disponible"
+  },
+  "footer": {
+    "rights": "Harry Potter App. Todos los derechos reservados.",
+    "developedFor": "Desarrollado para: ISIS3710"
+  },
+  "metadata": {
+    "homeTitle": "Personajes de Harry Potter",
+    "homeDescription": "Explora los primeros 12 personajes de Harry Potter con su casa e imagen."
+  }
 }
